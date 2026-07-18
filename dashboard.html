@@ -4,18 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>olstro - Dashboard Penjual</title>
-    <!-- Import Chart.js dari CDN resmi -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        /* ==========================================================================
-           1. RESET & INITIAL VARIABLE DEFINITIONS
-           ========================================================================== */
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-
         :root {
             --bg-primary: #0b0a0f;
             --bg-secondary: #14121f;
@@ -37,7 +32,6 @@
             --topbar-height: 70px;
             --transition-speed: 0.3s;
         }
-
         body {
             font-family: var(--font-sans);
             background-color: var(--bg-primary);
@@ -45,10 +39,6 @@
             overflow-x: hidden;
             display: flex;
         }
-
-        /* ==========================================================================
-           2. SIDEBAR STYLING (RESPONSIVE & COLLAPSIBLE)
-           ========================================================================== */
         .sidebar {
             position: fixed;
             top: 0;
@@ -62,7 +52,6 @@
             z-index: 1100;
             transition: transform var(--transition-speed) ease;
         }
-
         .sidebar-brand {
             height: var(--topbar-height);
             display: flex;
@@ -71,7 +60,6 @@
             padding: 0 24px;
             border-bottom: 1px solid var(--color-border);
         }
-
         .logo {
             font-size: 1.5rem;
             font-weight: 800;
@@ -79,11 +67,9 @@
             text-decoration: none;
             color: var(--color-text-main);
         }
-
         .logo span {
             color: var(--color-primary);
         }
-
         .sidebar-close-btn {
             display: none;
             background: none;
@@ -92,7 +78,6 @@
             font-size: 1.5rem;
             cursor: pointer;
         }
-
         .sidebar-menu {
             list-style: none;
             padding: 24px 16px;
@@ -101,7 +86,6 @@
             gap: 8px;
             flex-grow: 1;
         }
-
         .menu-item-link {
             display: flex;
             align-items: center;
@@ -112,25 +96,20 @@
             border-radius: var(--radius-md);
             transition: all var(--transition-speed) ease;
         }
-
         .menu-item-link:hover, .menu-item-link.active {
             color: var(--color-text-main);
             background-color: var(--bg-tertiary);
         }
-
         .menu-item-link.active {
             background-color: var(--color-primary);
             box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
         }
-
         .menu-icon {
             margin-right: 12px;
             font-size: 1.2rem;
             width: 24px;
             text-align: center;
         }
-
-        /* Overlay untuk mobile saat sidebar terbuka */
         .sidebar-overlay {
             position: fixed;
             top: 0;
@@ -142,10 +121,6 @@
             z-index: 1050;
             display: none;
         }
-
-        /* ==========================================================================
-           3. MAIN WRAPPER, TOPBAR, & LAYOUT UTAMA
-           ========================================================================== */
         .main-wrapper {
             margin-left: var(--sidebar-width);
             width: calc(100% - var(--sidebar-width));
@@ -154,7 +129,6 @@
             flex-direction: column;
             transition: margin-left var(--transition-speed) ease, width var(--transition-speed) ease;
         }
-
         .topbar {
             height: var(--topbar-height);
             background-color: var(--bg-secondary);
@@ -167,13 +141,11 @@
             top: 0;
             z-index: 1000;
         }
-
         .topbar-left {
             display: flex;
             align-items: center;
             gap: 16px;
         }
-
         .sidebar-toggle-btn {
             display: none;
             background: none;
@@ -182,24 +154,20 @@
             font-size: 1.5rem;
             cursor: pointer;
         }
-
         .page-title {
             font-size: 1.25rem;
             font-weight: 700;
         }
-
         .topbar-right {
             display: flex;
             align-items: center;
             gap: 20px;
         }
-
         .user-profile {
             display: flex;
             align-items: center;
             gap: 12px;
         }
-
         .avatar {
             width: 36px;
             height: 36px;
@@ -211,12 +179,10 @@
             font-weight: 700;
             color: #ffffff;
         }
-
         .user-name {
             font-weight: 600;
             font-size: 0.95rem;
         }
-
         .logout-btn {
             background: none;
             border: 1px solid var(--color-border);
@@ -228,14 +194,11 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-
         .logout-btn:hover {
             background-color: var(--color-failed);
             color: #ffffff;
             border-color: var(--color-failed);
         }
-
-        /* Content Area */
         .content-container {
             padding: 32px;
             flex-grow: 1;
@@ -243,16 +206,11 @@
             flex-direction: column;
             gap: 32px;
         }
-
-        /* ==========================================================================
-           4. KARTU RINGKASAN METRIK (STATS CARDS)
-           ========================================================================== */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 24px;
         }
-
         .stat-card {
             background-color: var(--bg-secondary);
             border: 1px solid var(--color-border);
@@ -264,30 +222,25 @@
             box-shadow: var(--shadow-sm);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
-
         .stat-card:hover {
             transform: translateY(-2px);
             border-color: rgba(139, 92, 246, 0.4);
         }
-
         .stat-info {
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
-
         .stat-label {
             font-size: 0.9rem;
             color: var(--color-text-muted);
             font-weight: 500;
         }
-
         .stat-value {
             font-size: 1.75rem;
             font-weight: 700;
             letter-spacing: -0.5px;
         }
-
         .stat-icon-box {
             width: 48px;
             height: 48px;
@@ -299,16 +252,11 @@
             font-size: 1.5rem;
             color: var(--color-primary);
         }
-
-        /* ==========================================================================
-           5. SECTION GRAPH/CHART RINGKASAN
-           ========================================================================== */
         .charts-grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 24px;
         }
-
         .chart-card {
             background-color: var(--bg-secondary);
             border: 1px solid var(--color-border);
@@ -318,22 +266,18 @@
             display: flex;
             flex-direction: column;
         }
-
         .chart-header {
             margin-bottom: 20px;
         }
-
         .chart-title {
             font-size: 1.1rem;
             font-weight: 700;
             margin-bottom: 4px;
         }
-
         .chart-caption {
             font-size: 0.85rem;
             color: var(--color-text-muted);
         }
-
         .chart-body {
             position: relative;
             flex-grow: 1;
@@ -342,10 +286,6 @@
             align-items: center;
             justify-content: center;
         }
-
-        /* ==========================================================================
-           6. TABEL DATA TRANSAKSI
-           ========================================================================== */
         .table-card {
             background-color: var(--bg-secondary);
             border: 1px solid var(--color-border);
@@ -354,29 +294,24 @@
             box-shadow: var(--shadow-sm);
             overflow: hidden;
         }
-
         .table-header-box {
             margin-bottom: 20px;
         }
-
         .table-title {
             font-size: 1.1rem;
             font-weight: 700;
         }
-
         .table-responsive {
             width: 100%;
             overflow-x: auto;
             border-radius: var(--radius-md);
         }
-
         .data-table {
             width: 100%;
             border-collapse: collapse;
             text-align: left;
             font-size: 0.95rem;
         }
-
         .data-table th {
             background-color: var(--bg-tertiary);
             color: var(--color-text-main);
@@ -384,29 +319,23 @@
             font-weight: 600;
             border-bottom: 1px solid var(--color-border);
         }
-
         .data-table td {
             padding: 16px;
             border-bottom: 1px solid var(--color-border);
             color: var(--color-text-main);
             white-space: nowrap;
         }
-
         .data-table tr:last-child td {
             border-bottom: none;
         }
-
         .data-table tr:hover td {
             background-color: rgba(30, 27, 48, 0.4);
         }
-
         .order-id-txt {
             font-family: monospace;
             font-weight: 600;
             color: var(--color-primary-hover);
         }
-
-        /* Status Badges */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -416,66 +345,50 @@
             font-weight: 600;
             text-transform: capitalize;
         }
-
         .badge-success {
             background-color: rgba(16, 185, 129, 0.15);
             color: var(--color-success);
         }
-
         .badge-pending {
             background-color: rgba(245, 158, 11, 0.15);
             color: var(--color-pending);
         }
-
         .badge-failed {
             background-color: rgba(239, 68, 68, 0.15);
             color: var(--color-failed);
         }
-
-        /* ==========================================================================
-           7. RESPONSIVE DESIGN (BREAKPOINTS)
-           ========================================================================== */
         @media (max-width: 1024px) {
             .charts-grid {
                 grid-template-columns: 1fr;
             }
         }
-
         @media (max-width: 768px) {
             .sidebar {
                 transform: translateX(-100%);
             }
-
             .sidebar.active {
                 transform: translateX(0);
             }
-
             .sidebar-close-btn {
                 display: block;
             }
-
             .sidebar-overlay.active {
                 display: block;
             }
-
             .main-wrapper {
                 margin-left: 0;
                 width: 100%;
             }
-
             .sidebar-toggle-btn {
                 display: block;
             }
-
             .topbar {
                 padding: 0 16px;
             }
-
             .content-container {
                 padding: 16px;
                 gap: 20px;
             }
-
             .user-name {
                 display: none;
             }
@@ -483,13 +396,7 @@
     </style>
 </head>
 <body>
-
-    <!-- OVERLAY SIDEBAR UNTUK MOBILE -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-    <!-- ==========================================================================
-       1. SIDEBAR NAVIGATION
-       ========================================================================== -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
             <a href="#" class="logo">olstro<span>.</span></a>
@@ -528,13 +435,7 @@
             </li>
         </ul>
     </aside>
-
-    <!-- ==========================================================================
-       2. MAIN CONTENT WRAPPER & TOPBAR
-       ========================================================================== -->
     <div class="main-wrapper">
-        
-        <!-- TOPBAR SECTION -->
         <header class="topbar">
             <div class="topbar-left">
                 <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Open Sidebar">&#9776;</button>
@@ -548,15 +449,8 @@
                 <button class="logout-btn" onclick="alert('Logout Berhasil! (Dummy Action)')">Logout</button>
             </div>
         </header>
-
-        <!-- AREA KONTEN UTAMA -->
         <main class="content-container">
-
-            <!-- ==========================================================================
-               3. METRICS CARDS SECTION
-               ========================================================================== -->
             <section class="stats-grid">
-                <!-- Card 1: Total Penjualan -->
                 <div class="stat-card">
                     <div class="stat-info">
                         <span class="stat-label">Total Penjualan</span>
@@ -564,8 +458,6 @@
                     </div>
                     <div class="stat-icon-box">💰</div>
                 </div>
-
-                <!-- Card 2: Total Transaksi -->
                 <div class="stat-card">
                     <div class="stat-info">
                         <span class="stat-label">Total Transaksi</span>
@@ -573,8 +465,6 @@
                     </div>
                     <div class="stat-icon-box">🛍️</div>
                 </div>
-
-                <!-- Card 3: Produk Terjual -->
                 <div class="stat-card">
                     <div class="stat-info">
                         <span class="stat-label">Produk Terjual</span>
@@ -583,12 +473,7 @@
                     <div class="stat-icon-box">📦</div>
                 </div>
             </section>
-
-            <!-- ==========================================================================
-               4. CHARTS SECTION (CHART.JS INTEGRATION)
-               ========================================================================== -->
             <section class="charts-grid">
-                <!-- Chart 1: Penjualan 1 Bulan Terakhir -->
                 <div class="chart-card">
                     <div class="chart-header">
                         <h3 class="chart-title">Tren Omzet Bulanan</h3>
@@ -598,8 +483,6 @@
                         <canvas id="monthlyChart"></canvas>
                     </div>
                 </div>
-
-                <!-- Chart 2: Penjualan 1 Minggu Terakhir -->
                 <div class="chart-card">
                     <div class="chart-header">
                         <h3 class="chart-title">Performa Mingguan</h3>
@@ -610,10 +493,6 @@
                     </div>
                 </div>
             </section>
-
-            <!-- ==========================================================================
-               5. TABLE SECTION
-               ========================================================================== -->
             <section class="table-card">
                 <div class="table-header-box">
                     <h3 class="table-title">Riwayat Transaksi Terbaru</h3>
@@ -669,37 +548,24 @@
                     </table>
                 </div>
             </section>
-
         </main>
     </div>
-
-    <!-- ==========================================================================
-       6. VANILLA JAVASCRIPT CONTROLLER
-       ========================================================================== -->
     <script>
-        /* --------------------------------------------------------------------------
-           A. INTERAKSI TOGGLE SIDEBAR (RESPONSIVE MOBILITAS)
-           -------------------------------------------------------------------------- */
         const sidebar = document.getElementById('sidebar');
         const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
         const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
         const sidebarOverlay = document.getElementById('sidebarOverlay');
-
         function openSidebar() {
             sidebar.classList.add('active');
             sidebarOverlay.classList.add('active');
         }
-
         function closeSidebar() {
             sidebar.classList.remove('active');
             sidebarOverlay.classList.remove('active');
         }
-
         sidebarToggleBtn.addEventListener('click', openSidebar);
         sidebarCloseBtn.addEventListener('click', closeSidebar);
         sidebarOverlay.addEventListener('click', closeSidebar);
-
-        // Menangani perubahan menu aktif (efek visual dummy click)
         const menuLinks = document.querySelectorAll('.menu-item-link');
         menuLinks.forEach(link => {
             link.addEventListener('click', (e) => {
@@ -710,22 +576,11 @@
                 }
             });
         });
-
-        /* --------------------------------------------------------------------------
-           B. KONFIGURASI CHART DATA DUMMY (CHART.JS INTEGRATION)
-           -------------------------------------------------------------------------- */
-        
-        // Pengaturan Global Font Family Chart.js agar sesuai desain sans-serif
         Chart.defaults.font.family = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
         Chart.defaults.color = '#9ca3af';
-
-        // 1. Inisialisasi Chart Bulanan (Line Chart)
         const ctxMonthly = document.getElementById('monthlyChart').getContext('2d');
-        
-        // Generate Dummy Data Tanggal untuk 1 bulan (30 hari ke belakang)
         const labelsMonthly = Array.from({length: 15}, (_, i) => `Tgl ${i * 2 + 1}`);
         const dataMonthlyValues = [1200000, 1500000, 1100000, 1900000, 2400000, 2100000, 2800000, 3200000, 2900000, 3500000, 3100000, 4200000, 3900000, 4500000, 4850000];
-
         const monthlyChart = new Chart(ctxMonthly, {
             type: 'line',
             data: {
@@ -776,12 +631,9 @@
                 }
             }
         });
-
-        // 2. Inisialisasi Chart Mingguan (Bar Chart)
         const ctxWeekly = document.getElementById('weeklyChart').getContext('2d');
         const labelsWeekly = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
         const dataWeeklyValues = [12, 19, 8, 15, 22, 35, 42];
-
         const weeklyChart = new Chart(ctxWeekly, {
             type: 'bar',
             data: {
@@ -829,4 +681,4 @@
 </body>
 </html>
 dashboard.html
-Menampilkan dashboard.html.
+Menampilkan dashboard.html. <!-- Rendi gak tau ini gunanya apa sebenarnya? -->
